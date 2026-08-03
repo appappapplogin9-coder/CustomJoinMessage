@@ -1,0 +1,268 @@
+# ─────────────────────────────────────────────────────────────
+#  CustomJoin — личные сообщения и звуки входа
+#  Folia 26.1.2 · все тексты можно менять прямо здесь
+#  Форматирование: MiniMessage — https://docs.advntr.dev/minimessage/format
+# ─────────────────────────────────────────────────────────────
+
+general:
+  # Раз в сколько секунд сбрасывать изменения на диск (0 — только при выключении).
+  autosave-seconds: 60
+  # Антиспам перезаходами: если игрок заходит чаще, чем раз в N секунд, вместо его
+  # личного сообщения показывается обычное. По умолчанию выключено (0) — личное
+  # сообщение видно при каждом входе. Включай, если кто-то злоупотребляет.
+  rejoin-cooldown-seconds: 0
+
+join-message:
+  enabled: true
+  # Лимит видимых символов. Цветовые теги в лимит не входят.
+  # Действует и на сообщение входа, и на сообщение выхода.
+  max-length: 24
+  # Лимит для игроков с правом customjoin.length.extended.
+  extended-length: 48
+  # Как выглядит вход игрока с личным сообщением.
+  # Доступно: <player> — ник, <message> — текст игрока.
+  format: "<dark_gray>[<green>+</green>]</dark_gray> <white><player></white> <dark_gray>»</dark_gray> <gray><message></gray>"
+  # Заменять ли обычное сообщение сервера для тех, у кого нет личного.
+  override-default: true
+  # Показывается, если override-default: true, а личного сообщения нет.
+  default-format: "<dark_gray>[<green>+</green>]</dark_gray> <white><player></white> <gray>зашёл на сервер</gray>"
+  # Запрещённые слова (проверка без учёта регистра, по вхождению).
+  # Действуют и на сообщение входа, и на сообщение выхода.
+  blacklist:
+    - "discord.gg"
+    - "http://"
+    - "https://"
+
+# Сообщение о выходе. Лимит символов и чёрный список берутся из join-message.
+quit-message:
+  enabled: true
+  format: "<dark_gray>[<red>-</red>]</dark_gray> <white><player></white> <dark_gray>»</dark_gray> <gray><message></gray>"
+  override-default: true
+  default-format: "<dark_gray>[<red>-</red>]</dark_gray> <white><player></white> <gray>вышел с сервера</gray>"
+
+join-sound:
+  enabled: true
+  # Кто слышит звук: EVERYONE — все онлайн, SELF — только зашедший, RADIUS — рядом.
+  audience: EVERYONE
+  # Радиус в блоках для audience: RADIUS.
+  radius: 32
+  # Категория громкости в настройках клиента: MASTER, PLAYER, AMBIENT, BLOCK, MUSIC...
+  category: MASTER
+  # Небольшая задержка после входа, чтобы клиент успел прогрузиться (в тиках).
+  delay-ticks: 10
+  # Кулдаун на preview, секунды — защита от спама звуком. Общий для обеих команд.
+  preview-cooldown-seconds: 2
+
+# Звук выхода. Сам уходящий его не слышит; audience: SELF здесь просто ничего не даст.
+quit-sound:
+  enabled: true
+  audience: EVERYONE
+  radius: 32
+  category: MASTER
+  # Задержки нет: игрок уже уходит, тянуть незачем.
+  delay-ticks: 0
+
+# ─────────────────────────────────────────────────────────────
+#  Каталог звуков. Можно добавлять свои: id, name, key, volume, pitch.
+#  key — ключ звука Minecraft, id — то, что игрок пишет в команде.
+# ─────────────────────────────────────────────────────────────
+sounds:
+  # ── Мелодичные ──────────────────────────────────────────────
+  pling:
+    name: "Пиньк"
+    key: "block.note_block.pling"
+    volume: 0.8
+    pitch: 1.5
+  harp:
+    name: "Арфа"
+    key: "block.note_block.harp"
+    volume: 0.8
+    pitch: 1.3
+  bell:
+    name: "Колокольчик"
+    key: "block.note_block.bell"
+    volume: 0.7
+    pitch: 1.2
+  chime:
+    name: "Перезвон"
+    key: "block.note_block.chime"
+    volume: 0.8
+    pitch: 1.4
+  xylophone:
+    name: "Ксилофон"
+    key: "block.note_block.xylophone"
+    volume: 0.8
+    pitch: 1.3
+  flute:
+    name: "Флейта"
+    key: "block.note_block.flute"
+    volume: 0.9
+    pitch: 1.2
+  guitar:
+    name: "Гитара"
+    key: "block.note_block.guitar"
+    volume: 0.9
+    pitch: 1.1
+  banjo:
+    name: "Банджо"
+    key: "block.note_block.banjo"
+    volume: 0.8
+    pitch: 1.2
+  bit:
+    name: "8-бит"
+    key: "block.note_block.bit"
+    volume: 0.7
+    pitch: 1.4
+  cowbell:
+    name: "Коровий колокольчик"
+    key: "block.note_block.cow_bell"
+    volume: 0.8
+    pitch: 1.3
+
+  # ── Магия и прогресс ────────────────────────────────────────
+  levelup:
+    name: "Новый уровень"
+    key: "entity.player.levelup"
+    volume: 0.5
+    pitch: 1.4
+  exp:
+    name: "Опыт"
+    key: "entity.experience_orb.pickup"
+    volume: 0.8
+    pitch: 1.2
+  enchant:
+    name: "Зачарование"
+    key: "block.enchantment_table.use"
+    volume: 0.8
+    pitch: 1.3
+  amethyst:
+    name: "Аметист"
+    key: "block.amethyst_block.chime"
+    volume: 0.9
+    pitch: 1.0
+  resonate:
+    name: "Резонанс аметиста"
+    key: "block.amethyst_block.resonate"
+    volume: 0.9
+    pitch: 1.0
+  firework:
+    name: "Искры фейерверка"
+    key: "entity.firework_rocket.twinkle"
+    volume: 0.7
+    pitch: 1.2
+  portal:
+    name: "Око Края"
+    key: "block.end_portal_frame.fill"
+    volume: 0.5
+    pitch: 1.3
+  achievement:
+    name: "Достижение"
+    key: "ui.toast.challenge_complete"
+    volume: 0.7
+    pitch: 1.2
+
+  # ── Милые мелочи ────────────────────────────────────────────
+  cat:
+    name: "Мурлыканье"
+    key: "entity.cat.purreow"
+    volume: 0.8
+    pitch: 1.2
+  allay:
+    name: "Аллей"
+    key: "entity.allay.item_given"
+    volume: 0.9
+    pitch: 1.1
+  axolotl:
+    name: "Аксолотль"
+    key: "entity.axolotl.splash"
+    volume: 0.8
+    pitch: 1.3
+  dolphin:
+    name: "Дельфин"
+    key: "entity.dolphin.play"
+    volume: 0.7
+    pitch: 1.2
+  fox:
+    name: "Лисёнок"
+    key: "entity.fox.sniff"
+    volume: 0.9
+    pitch: 1.3
+  bulb:
+    name: "Медная лампа"
+    key: "block.copper_bulb.turn_on"
+    volume: 0.9
+    pitch: 1.2
+  pickup:
+    name: "Поп"
+    key: "entity.item.pickup"
+    volume: 0.9
+    pitch: 1.4
+
+# ─────────────────────────────────────────────────────────────
+#  Тексты плагина
+#
+#  <cmd> — имя команды, подставляется само: joinmsg/quitmsg,
+#  joinsound/quitsound. Поэтому один шаблон работает и на вход, и на выход.
+#
+#  Секции quit-message и quit-sound содержат только те строки, которые
+#  реально отличаются от входа. Всё остальное берётся из message и sound —
+#  тексты ошибок дублировать не нужно.
+# ─────────────────────────────────────────────────────────────
+lang:
+  prefix: "<gradient:#4ade80:#22d3ee><bold>CustomJoin</bold></gradient> <dark_gray>»</dark_gray> "
+  no-permission: "<prefix><red>Недостаточно прав.</red>"
+  players-only: "<prefix><red>Эта команда только для игроков.</red>"
+  unknown-subcommand: "<prefix><red>Неизвестная подкоманда.</red> <gray>Напиши <white><cmd></white> без аргументов.</gray>"
+  reloaded: "<prefix><green>Конфиг перезагружен.</green> <gray>Звуков в каталоге: <white><count></white>.</gray>"
+  player-not-found: "<prefix><red>Игрок <white><player></white> не найден.</red>"
+  cleared-other: "<prefix><green>Данные игрока <white><player></white> очищены.</green>"
+
+  message:
+    header: "<dark_gray><strikethrough>              </strikethrough></dark_gray> <prefix><gray>вход</gray> <dark_gray><strikethrough>              </strikethrough></dark_gray>"
+    current: "<gray>Сейчас:</gray> <reset><message>"
+    none: "<gray>Сообщение о входе <white>не установлено</white>.</gray>"
+    limit: "<gray>Лимит: <white><limit></white> симв. <dark_gray>·</dark_gray> цвета: <color-state></gray>"
+    color-allowed: "<green>доступны</green>"
+    color-denied: "<red>недоступны</red>"
+    help: "<gray><white>/<cmd> set <текст></white> — установить\n<white>/<cmd> preview</white> — посмотреть\n<white>/<cmd> colors</white> — список цветов\n<white>/<cmd> off</white> — убрать</gray>"
+    help-admin: "<dark_gray>админ: <white>/<cmd> reload</white> <dark_gray>·</dark_gray> <white>/<cmd> clear <ник></white></dark_gray>"
+    set: "<prefix><green>Сообщение о входе:</green> <reset><message>"
+    cleared: "<prefix><green>Сообщение о входе убрано.</green>"
+    empty: "<prefix><red>Текст не может быть пустым.</red>"
+    too-long: "<prefix><red>Слишком длинно:</red> <white><length></white><gray>/</gray><white><limit></white> <gray>символов.</gray>"
+    blacklisted: "<prefix><red>В сообщении есть запрещённые слова.</red>"
+    bad-format: "<prefix><red>Ошибка в цветовых тегах.</red> <gray>Проверь <white>/<cmd> colors</white>.</gray>"
+    preview: "<prefix><gray>Так это увидят другие:</gray>\n<message>"
+    colors: "<prefix><gray>Доступные теги:</gray>\n<red>\\<red></red> <gold>\\<gold></gold> <yellow>\\<yellow></yellow> <green>\\<green></green> <aqua>\\<aqua></aqua> <blue>\\<blue></blue> <light_purple>\\<light_purple></light_purple> <white>\\<white></white>\n<gray>Свой цвет: <white>\\<#ff8800></white> <dark_gray>·</dark_gray> градиент: <white>\\<gradient:#ff0000:#00ff00></white> <dark_gray>·</dark_gray> радуга: <white>\\<rainbow></white></gray>\n<gray>Начертание: <white>\\<bold> \\<italic> \\<underlined></white></gray>"
+
+  quit-message:
+    header: "<dark_gray><strikethrough>              </strikethrough></dark_gray> <prefix><gray>выход</gray> <dark_gray><strikethrough>              </strikethrough></dark_gray>"
+    none: "<gray>Сообщение о выходе <white>не установлено</white>.</gray>"
+    set: "<prefix><green>Сообщение о выходе:</green> <reset><message>"
+    cleared: "<prefix><green>Сообщение о выходе убрано.</green>"
+
+  sound:
+    header: "<dark_gray><strikethrough>              </strikethrough></dark_gray> <prefix><gray>вход</gray> <dark_gray><strikethrough>              </strikethrough></dark_gray>"
+    current: "<gray>Сейчас:</gray> <white><name></white> <dark_gray>(<id>)</dark_gray>"
+    none: "<gray>Звук входа <white>не установлен</white>.</gray>"
+    help: "<gray><white>/<cmd> list</white> — каталог звуков\n<white>/<cmd> set <id></white> — выбрать\n<white>/<cmd> random</white> — случайный\n<white>/<cmd> off</white> — убрать</gray>"
+    set: "<prefix><green>Звук входа:</green> <white><name></white> <dark_gray>(<id>)</dark_gray>"
+    cleared: "<prefix><green>Звук входа убран.</green>"
+    unknown: "<prefix><red>Звук <white><id></white> не найден.</red> <gray>Смотри <white>/<cmd> list</white>.</gray>"
+    cooldown: "<prefix><red>Не так быстро.</red> <gray>Подожди <white><seconds></white> с.</gray>"
+    disabled: "<prefix><red>Звуки отключены на сервере.</red>"
+    list-header: "<dark_gray><strikethrough>              </strikethrough></dark_gray> <prefix><gray>стр. <white><page></white>/<white><pages></white></gray>"
+    list-entry: "<dark_gray>│</dark_gray> <hover:show_text:'<gray>Ключ: <white><key></white>'><white><name></white></hover> <dark_gray><id></dark_gray>"
+    list-play: "<click:run_command:'/<cmd> preview <id>'><hover:show_text:'<green>Прослушать'><green>[▶]</green></hover></click>"
+    list-pick: "<click:run_command:'/<cmd> set <id>'><hover:show_text:'<aqua>Выбрать этот звук'><aqua>[✔]</aqua></hover></click>"
+    list-current-mark: " <gold>◄ твой</gold>"
+    list-prev: "<click:run_command:'/<cmd> list <page>'><hover:show_text:'<gray>Назад'><white>[«]</white></hover></click>"
+    list-next: "<click:run_command:'/<cmd> list <page>'><hover:show_text:'<gray>Вперёд'><white>[»]</white></hover></click>"
+    list-footer: "<dark_gray>└</dark_gray> <prev> <gray>стр. <white><page></white>/<white><pages></white></gray> <next>"
+
+  quit-sound:
+    header: "<dark_gray><strikethrough>              </strikethrough></dark_gray> <prefix><gray>выход</gray> <dark_gray><strikethrough>              </strikethrough></dark_gray>"
+    none: "<gray>Звук выхода <white>не установлен</white>.</gray>"
+    set: "<prefix><green>Звук выхода:</green> <white><name></white> <dark_gray>(<id>)</dark_gray>"
+    cleared: "<prefix><green>Звук выхода убран.</green>"
+

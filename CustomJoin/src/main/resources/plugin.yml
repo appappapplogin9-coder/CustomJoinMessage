@@ -1,0 +1,63 @@
+name: CustomJoin
+version: '${project.version}'
+main: io.customjoin.CustomJoinPlugin
+api-version: '1.21'
+folia-supported: true
+description: Personal join messages and join sounds.
+website: https://papermc.io/software/folia
+
+commands:
+  joinmessage:
+    description: Set your personal join message.
+    usage: /joinmessage
+    aliases: [ joinmsg, jm ]
+    permission: customjoin.message
+  joinsound:
+    description: Set your personal join sound.
+    usage: /joinsound
+    aliases: [ js ]
+    permission: customjoin.sound
+  quitmessage:
+    description: Set your personal quit message.
+    usage: /quitmessage
+    aliases: [ quitmsg, qm ]
+    permission: customjoin.quitmessage
+  quitsound:
+    description: Set your personal quit sound.
+    usage: /quitsound
+    aliases: [ qs ]
+    permission: customjoin.quitsound
+
+permissions:
+  customjoin.*:
+    description: Full access to CustomJoin.
+    default: op
+    children:
+      customjoin.message: true
+      customjoin.sound: true
+      customjoin.quitmessage: true
+      customjoin.quitsound: true
+      customjoin.color: true
+      customjoin.length.extended: true
+      customjoin.admin: true
+  customjoin.message:
+    description: Allows using /joinmessage.
+    default: true
+  customjoin.sound:
+    description: Allows using /joinsound.
+    default: true
+  customjoin.quitmessage:
+    description: Allows using /quitmessage.
+    default: true
+  customjoin.quitsound:
+    description: Allows using /quitsound.
+    default: true
+  customjoin.color:
+    description: Allows colors and gradients in the join message.
+    default: op
+  customjoin.length.extended:
+    description: Raises the join message character limit.
+    default: op
+  customjoin.admin:
+    description: Allows reloading the config and clearing other players' data.
+    default: op
